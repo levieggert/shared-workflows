@@ -22,7 +22,7 @@ jobs:
         with:
           xcode-version: '26.2'
       - name: Run Tests
-        run: xcodebuild test -scheme ${{ inputs.xcodebuild-test-scheme }} -destination "OS=26.2,name=iPhone 17 -resultBundlePath /Users/runner/Library/Developer/Xcode/DerivedData/ResultBundle/${{ inputs.xcodebuild-test-scheme }}/"
+        run: xcodebuild test -scheme ${{ inputs.xcodebuild-test-scheme }} -destination "OS=26.2,name=iPhone 17" -resultBundlePath /Users/runner/Library/Developer/Xcode/DerivedData/ResultBundle/${{ inputs.xcodebuild-test-scheme }}/
       - name: Install XCResultParser
         run: brew install a7ex/homebrew-formulae/xcresultparser
       - name: Archive XCode Logs
