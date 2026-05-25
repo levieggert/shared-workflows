@@ -35,8 +35,8 @@ jobs:
         uses: peter-evans/create-pull-request@v8
         with:
           branch: "coverage/update_coverage"
-          title: "Update coverage ${{steps.coverage.outputs.coverage}}"
-          commit-message: "Change coverage text to ${{steps.coverage.outputs.coverage}}"
+          title: "Update coverage"
+          commit-message: "Update coverage text"
       - name: Archive XCode Logs
         if: always()
         uses: actions/upload-artifact@v4
