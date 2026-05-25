@@ -14,6 +14,8 @@ jobs:
   run_tests_and_code_coverage:
     name: Run Tests and Code Coverage
     runs-on: macos-26
+    outputs:
+      coverage: ${{ steps.coverage.outputs.coverage }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -25,8 +27,19 @@ jobs:
         run: xcodebuild test -scheme ${{ inputs.xcodebuild-test-scheme }} -destination "OS=26.2,name=iPhone 17" -resultBundlePath /Users/runner/Library/Developer/Xcode/DerivedData/ResultBundle/${{ inputs.xcodebuild-test-scheme }}/
       - name: Install XCResultParser
         run: brew install a7ex/homebrew-formulae/xcresultparser
-      - name: Output Code Coverage
+      - name: Output Code Coverage To Text File
         run: xcresultparser -c -o txt --coverage-report-format totals /Users/runner/Library/Developer/Xcode/DerivedData/ResultBundle/${{ inputs.xcodebuild-test-scheme }}.xcresult > /Users/runner/Library/Developer/Xcode/DerivedData/ResultBundle/${{ inputs.xcodebuild-test-scheme }}.txt
+      - name: Store Coverage Text To Output Variable
+        id: coverage
+        run: grep "Total coverage" /Users/runner/Library/Developer/Xcode/DerivedData/ResultBundle/${{ inputs.xcodebuild-test-scheme }}.txt >> $GITHUB_OUTPUT
+      - name: Write Coverage Text To Coverage File
+        run: echo ${{ steps.coverage.outputs.coverage }} > COVERAGE
+      - name: Create Version Branch and PR
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: "coverage/update_coverage"
+          title: "Update coverage ${{steps.coverage.outputs.coverage}}"
+          commit-message: "Change coverage text to ${{steps.coverage.outputs.coverage}}"
       - name: Archive XCode Logs
         if: always()
         uses: actions/upload-artifact@v4
