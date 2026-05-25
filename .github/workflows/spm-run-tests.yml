@@ -25,6 +25,8 @@ jobs:
         run: xcodebuild test -scheme ${{ inputs.xcodebuild-test-scheme }} -destination "OS=26.2,name=iPhone 17" -resultBundlePath /Users/runner/Library/Developer/Xcode/DerivedData/ResultBundle/${{ inputs.xcodebuild-test-scheme }}/
       - name: Install XCResultParser
         run: brew install a7ex/homebrew-formulae/xcresultparser
+      - name: Output Code Coverage
+        run: xcresultparser -c -o txt --coverage-report-format totals /Users/runner/Library/Developer/Xcode/DerivedData/ResultBundle/${{ inputs.xcodebuild-test-scheme }}.xcresult > /Users/runner/Library/Developer/Xcode/DerivedData/ResultBundle/${{ inputs.xcodebuild-test-scheme }}.txt
       - name: Archive XCode Logs
         if: always()
         uses: actions/upload-artifact@v4
