@@ -7,7 +7,7 @@ on:
         required: true
         type: string
     secrets:
-      github_token:
+      create_pull_request_github_token:
         required: true
 
 jobs:
@@ -34,7 +34,7 @@ jobs:
       - name: Create Coverage Branch and PR
         uses: peter-evans/create-pull-request@v8
         with:
-          token: ${{ secrets.github_token }}
+          token: ${{ secrets.create_pull_request_github_token }}
           branch: "coverage/update_coverage"
           title: "Update coverage"
           commit-message: "Update coverage text"
