@@ -1,14 +1,15 @@
 name: Run Tests
 
+permissions:
+  contents: write
+  pull-requests: write
+
 on:
   workflow_call:
     inputs:
       xcodebuild-test-scheme:
         required: true
         type: string
-    # secrets:
-    #   codecov_token:
-    #     required: true
 
 jobs:
   run_tests_and_code_coverage:
