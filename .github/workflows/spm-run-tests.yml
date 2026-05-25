@@ -22,7 +22,21 @@ jobs:
         with:
           xcode-version: '26.2'
       - name: Run Tests
-        run: xcodebuild test -scheme ${{ inputs.xcodebuild-test-scheme }} -destination "OS=26.2,name=iPhone 17"
+        run: xcodebuild test -scheme ${{ inputs.xcodebuild-test-scheme }} -destination "OS=26.2,name=iPhone 17 -resultBundlePath /Users/runner/Library/Developer/Xcode/DerivedData/ResultBundle/${{ inputs.xcodebuild-test-scheme }}/"
+      - name: Install XCResultParser
+        run: brew install a7ex/homebrew-formulae/xcresultparser
+      - name: Archive XCode Logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcode-logs
+          path: "/Users/runner/Library/Developer/Xcode/DerivedData/ResultBundle/**"
+      # - name: Archive XCode Logs
+      #   if: always()
+      #   uses: actions/upload-artifact@v4
+      #   with:
+      #     name: xcode-logs
+      #     path: "/Users/runner/Library/Developer/Xcode/DerivedData/Logs/godtools-*/**"
       # - name: Upload Xcode Code Coverage Report to CodeCov
       #   uses: codecov/codecov-action@v4
       #   with:
