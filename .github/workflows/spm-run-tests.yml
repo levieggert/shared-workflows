@@ -6,9 +6,9 @@ on:
       xcodebuild-test-scheme:
         required: true
         type: string
-    secrets:
-      codecov_token:
-        required: true
+    # secrets:
+    #   codecov_token:
+    #     required: true
 
 jobs:
   run_tests_and_code_coverage:
