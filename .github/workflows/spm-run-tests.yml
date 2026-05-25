@@ -31,28 +31,16 @@ jobs:
         run: xcresultparser -c -o txt --coverage-report-format totals /Users/runner/Library/Developer/Xcode/DerivedData/ResultBundle/${{ inputs.xcodebuild-test-scheme }}.xcresult > /Users/runner/Library/Developer/Xcode/DerivedData/ResultBundle/${{ inputs.xcodebuild-test-scheme }}.txt
       - name: Write Coverage Text
         run: grep "Total coverage" /Users/runner/Library/Developer/Xcode/DerivedData/ResultBundle/${{ inputs.xcodebuild-test-scheme }}.txt > COVERAGE
-      - name: Create Version Branch and PR
+      - name: Create Coverage Branch and PR
         uses: peter-evans/create-pull-request@v8
         with:
+          token: ${{ secrets.GITHUB_TOKEN }}
           branch: "coverage/update_coverage"
           title: "Update coverage"
           commit-message: "Update coverage text"
-      - name: Archive XCode Logs
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: xcode-logs
-          path: "/Users/runner/Library/Developer/Xcode/DerivedData/ResultBundle/**"
       # - name: Archive XCode Logs
       #   if: always()
       #   uses: actions/upload-artifact@v4
       #   with:
       #     name: xcode-logs
-      #     path: "/Users/runner/Library/Developer/Xcode/DerivedData/Logs/godtools-*/**"
-      # - name: Upload Xcode Code Coverage Report to CodeCov
-      #   uses: codecov/codecov-action@v4
-      #   with:
-      #     fail_ci_if_error: true
-      #     token: ${{ secrets.codecov_token }}
-      #     verbose: true
-      #     xcode: true
+      #     path: "/Users/runner/Library/Developer/Xcode/DerivedData/ResultBundle/**"
