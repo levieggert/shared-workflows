@@ -27,13 +27,10 @@ jobs:
         run: xcodebuild test -scheme ${{ inputs.xcodebuild-test-scheme }} -destination "OS=26.2,name=iPhone 17" -resultBundlePath /Users/runner/Library/Developer/Xcode/DerivedData/ResultBundle/${{ inputs.xcodebuild-test-scheme }}/
       - name: Install XCResultParser
         run: brew install a7ex/homebrew-formulae/xcresultparser
-      - name: Output Code Coverage To Text File
+      - name: Parse Coverage To Text File
         run: xcresultparser -c -o txt --coverage-report-format totals /Users/runner/Library/Developer/Xcode/DerivedData/ResultBundle/${{ inputs.xcodebuild-test-scheme }}.xcresult > /Users/runner/Library/Developer/Xcode/DerivedData/ResultBundle/${{ inputs.xcodebuild-test-scheme }}.txt
-      - name: Store Coverage Text To Output Variable
-        id: coverage
-        run: grep "Total coverage" /Users/runner/Library/Developer/Xcode/DerivedData/ResultBundle/${{ inputs.xcodebuild-test-scheme }}.txt >> $GITHUB_OUTPUT
-      - name: Write Coverage Text To Coverage File
-        run: echo ${{ steps.coverage.outputs.coverage }} > COVERAGE
+      - name: Write Coverage Text
+        run: grep "Total coverage" /Users/runner/Library/Developer/Xcode/DerivedData/ResultBundle/${{ inputs.xcodebuild-test-scheme }}.txt > COVERAGE
       - name: Create Version Branch and PR
         uses: peter-evans/create-pull-request@v8
         with:
