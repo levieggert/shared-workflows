@@ -6,6 +6,9 @@ on:
       xcodebuild-test-scheme:
         required: true
         type: string
+    secrets:
+      github_token:
+        required: true
 
 jobs:
   run_tests_and_code_coverage:
@@ -31,7 +34,7 @@ jobs:
       - name: Create Coverage Branch and PR
         uses: peter-evans/create-pull-request@v8
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.github_token }}
           branch: "coverage/update_coverage"
           title: "Update coverage"
           commit-message: "Update coverage text"
