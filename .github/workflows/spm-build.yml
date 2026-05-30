@@ -8,12 +8,14 @@ jobs:
     name: Current Branch
     runs-on: ubuntu-latest
     steps:
-      - run: echo "The current branch is ${{ github.ref_name }}"
+      - run: | 
+        echo "The current branch is ${{ github.ref_name }}"
+        echo "The commit message is ${{ github.event.head_commit.message }}"
 
   valid_branch:
     name: Validate Branch
     runs-on: ubuntu-latest
-    if: github.ref_name != 'coverage/update_coverage'
+    if: github.ref_name != 'coverage/update_coverage' && github.event.head_commit.message != "Update coverage text"
     steps:
       - run: echo "Is valid branch"
 
