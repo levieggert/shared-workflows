@@ -14,7 +14,7 @@ jobs:
   run_tests_and_code_coverage:
     name: Run Tests and Code Coverage
     runs-on: macos-26
-    if: github.ref_name != "coverage/update_coverage" && github.event.head_commit.message != "Update coverage text"
+    if: github.ref_name != 'coverage/update_coverage' && github.event.head_commit.message != 'Update coverage text'
     outputs:
       coverage: ${{ steps.coverage.outputs.coverage }}
     steps:
