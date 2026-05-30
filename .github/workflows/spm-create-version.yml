@@ -9,6 +9,9 @@ on:
       manual-version-number:
         required: false
         type: string
+    secrets:
+      create_pr_token:
+        required: true
 
 jobs:
   version_increment_is_bump:
@@ -156,3 +159,4 @@ jobs:
           branch: "versions/${{ needs.new_version.outputs.version }}"
           title: "Version ${{needs.new_version.outputs.version}}"
           commit-message: "Increase version to ${{needs.new_version.outputs.version}}"
+          token: ${{ secrets.create_pr_token }}
