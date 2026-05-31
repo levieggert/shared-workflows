@@ -4,27 +4,10 @@ on:
   workflow_call:
 
 jobs:
-  current_branch:
-    name: Current Branch
-    runs-on: ubuntu-latest
-    steps:
-      - name: Print Branch And Commit Message
-        run: | 
-          echo "The current branch is ${{ github.ref_name }}"
-          echo "The commit message is ${{ github.event.head_commit.message }}"
-
-  valid_branch:
-    name: Validate Branch
-    runs-on: ubuntu-latest
-    if: github.event.head_commit.message != 'Update coverage text'
-    steps:
-      - run: echo "Is valid branch"
-
   current_version:
     name: Store Current Version
     runs-on: ubuntu-latest
     if: (github.event_name == 'push' && github.ref == 'refs/heads/main')
-    needs: [ valid_branch ]
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
@@ -38,7 +21,7 @@ jobs:
     name: Print Current Version
     runs-on: ubuntu-latest
     if: (github.event_name == 'push' && github.ref == 'refs/heads/main')
-    needs: [ valid_branch, current_version ]
+    needs: [ current_version ]
     steps:
       - name: Print Current Version
         env:
@@ -50,7 +33,7 @@ jobs:
     name: Verify Version Is Not Released
     runs-on: ubuntu-latest
     if: (github.event_name == 'push' && github.ref == 'refs/heads/main')
-    needs: [ valid_branch, current_version ]
+    needs: [ current_version ]
     outputs:
       tag: ${{ steps.tag_name.outputs.tag }}
     steps:
@@ -70,7 +53,7 @@ jobs:
     name: Tag Version
     runs-on: ubuntu-latest
     if: (github.event_name == 'push' && github.ref == 'refs/heads/main')
-    needs: [ valid_branch, check_version, current_version ]
+    needs: [ check_version, current_version ]
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
