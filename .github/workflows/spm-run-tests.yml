@@ -34,6 +34,16 @@ jobs:
       - name: Write Coverage Text
         if: github.event_name == 'push'
         run: grep "Total coverage" /Users/runner/Library/Developer/Xcode/DerivedData/ResultBundle/${{ inputs.xcodebuild-test-scheme }}.txt > COVERAGE
+      - name: Update Coverage Badge In Readme
+        if: github.event_name == 'push'
+        run: |
+          if [ ! -f README.md ]; then
+            echo "No README.md found, skipping coverage badge update."
+            exit 0
+          fi
+          PERCENT=$(grep -o '[0-9.]*%' COVERAGE | head -1 | tr -d '%')
+          COLOR=$(awk -v p="$PERCENT" 'BEGIN { if (p+0 >= 90) print "brightgreen"; else if (p+0 >= 75) print "green"; else if (p+0 >= 60) print "yellow"; else if (p+0 >= 40) print "orange"; else print "red" }')
+          sed -i '' -E "s|!\[coverage\]\(https://img\.shields\.io/badge/coverage-[^)]*\)|![coverage](https://img.shields.io/badge/coverage-${PERCENT}%25-${COLOR})|" README.md
       - name: Create Coverage Branch and PR
         if: github.event_name == 'push'
         uses: peter-evans/create-pull-request@v8
