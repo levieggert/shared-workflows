@@ -13,7 +13,7 @@ on:
 jobs:
   run_tests_and_code_coverage:
     name: Run Tests and Code Coverage
-    runs-on: macos-26
+    runs-on: xcode-27
     outputs:
       coverage: ${{ steps.coverage.outputs.coverage }}
     steps:
